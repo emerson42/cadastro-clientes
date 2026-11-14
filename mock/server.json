@@ -1,0 +1,69 @@
+{
+  "clientes": [
+    {
+      "id": "1",
+      "nome": "João Silva",
+      "endereco": "Rua das Flores, 120",
+      "bairro": "Centro",
+      "cidade": "Cariacica",
+      "telefone": "(27) 99912-3456"
+    },
+    {
+      "id": "3",
+      "nome": "Pedro Santos",
+      "endereco": "Rua Vitória, 85",
+      "bairro": "Jardim América",
+      "cidade": "Cariacica",
+      "telefone": "(27) 99734-5678"
+    },
+    {
+      "nome": "Ana Costa nova",
+      "endereco": "Rua São Paulo, 230",
+      "bairro": "Itacibá",
+      "cidade": "Cariacica",
+      "telefone": "(27) 99645-6789",
+      "id": "4"
+    },
+    {
+      "id": "6",
+      "nome": "Fernanda Lima",
+      "endereco": "Rua Goiás, 75",
+      "bairro": "Campo Grande",
+      "cidade": "Cariacica",
+      "telefone": "(27) 99467-8901"
+    },
+    {
+      "id": "7",
+      "nome": "Lucas Pereira",
+      "endereco": "Av. Expedito Garcia, 520",
+      "bairro": "Campo Grande",
+      "cidade": "Cariacica",
+      "telefone": "(27) 99378-9012"
+    },
+    {
+      "id": "8",
+      "nome": "Juliana Almeida",
+      "endereco": "Rua Bahia, 140",
+      "bairro": "Centro",
+      "cidade": "Vitória",
+      "telefone": "(27) 99289-0123"
+    },
+    {
+      "id": "9",
+      "nome": "Marcos Rodrigues",
+      "endereco": "Rua Sete de Setembro, 90",
+      "bairro": "Praia do Canto",
+      "cidade": "Vitória",
+      "telefone": "(27) 99190-1234"
+    },
+    {
+      "id": "11",
+      "nome": "Rafael Gomes",
+      "endereco": "Rua Rio Branco, 210",
+      "bairro": "Jardim Camburi",
+      "cidade": "Vitória",
+      "telefone": "(27) 99932-4567"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

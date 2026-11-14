@@ -1,0 +1,64 @@
+.detalhe-cliente {
+    max-width: 480px;
+    margin: 16px 0;
+    border: 1px solid var(--cor-borda);
+}
+
+.detalhe-cliente div {
+    display: flex;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.detalhe-cliente div:last-child {
+    border-bottom: none;
+}
+
+.detalhe-cliente dt {
+    width: 120px;
+    padding: 8px 12px;
+    background-color: var(--cor-destaque);
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.detalhe-cliente dd {
+    margin: 0;
+    padding: 8px 12px;
+}
+
+.acoes-detalhe {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.botao-excluir {
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.botao-excluir:hover {
+    background-color: #b71c1c;
+}
+
+.botao-excluir:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.botao-editar {
+    background-color: #1565c0;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.botao-editar:hover {
+    background-color: #0d47a1;
+}

@@ -1,0 +1,59 @@
+.form-cadastro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 480px;
+}
+
+.form-cadastro .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-cadastro label {
+    font-weight: bold;
+}
+
+.form-cadastro input {
+    background-color: var(--cor-fundo-input);
+    color: var(--cor-texto);
+    padding: 8px 10px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-cadastro input:focus {
+    outline: none;
+    border-color: #1565c0;
+}
+
+.form-cadastro .erro {
+    color: #d32f2f;
+    font-size: 0.85rem;
+}
+
+.acoes-cadastro {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.botao-salvar {
+    background-color: #1565c0;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.botao-salvar:hover {
+    background-color: #0d47a1;
+}
+
+.botao-salvar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
