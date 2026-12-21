@@ -109,7 +109,7 @@ O endereço da API fica em `src/util/api.ts`, na constante `API_URL`. Ele vem da
 Para apontar para outra API localmente, crie um arquivo `.env.local` com, por exemplo:
 
 ```
-VITE_API_URL=https://SUA-API.up.railway.app
+VITE_API_URL=https://cadastro-clientes-api-production-9c526198.up.railway.app
 ```
 
 ## Docker
@@ -122,8 +122,8 @@ A aplicação está publicada no [Railway](https://railway.com):
 
 | Serviço | URL pública |
 |---|---|
-| Frontend | https://SEU-FRONT.up.railway.app |
-| API | https://SUA-API.up.railway.app |
+| Frontend | https://cadastro-clientes-production-d9fb1db0.up.railway.app |
+| API | https://cadastro-clientes-api-production-9c526198.up.railway.app |
 
 O frontend é um serviço do Railway criado a partir deste repositório. O Railway usa o `Dockerfile` (build com Node e Nginx servindo os arquivos). No serviço, configure as variáveis:
 
