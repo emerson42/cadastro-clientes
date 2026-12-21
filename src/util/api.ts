@@ -1,7 +1,9 @@
 import axios from "axios"
 
-// Endereço da API em um único lugar
-export const API_URL = "http://localhost:8080"
+// Endereço da API em um único lugar.
+// Em produção (Railway) vem da variável VITE_API_URL, definida no build;
+// localmente, sem a variável, usa a API em localhost:8080.
+export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080"
 
 // Chave onde o token fica salvo no navegador
 export const TOKEN_KEY = "token"

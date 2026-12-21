@@ -104,11 +104,35 @@ Acesse http://localhost:5173.
 
 ## Configuração
 
-O endereço da API fica em `src/util/api.ts`, na constante `API_URL` (padrão `http://localhost:8080`). Todas as chamadas passam pela instância do Axios desse arquivo.
+O endereço da API fica em `src/util/api.ts`, na constante `API_URL`. Ele vem da variável de ambiente `VITE_API_URL`, lida no momento do build. Sem ela, o padrão é `http://localhost:8080`. Todas as chamadas passam pela instância do Axios desse arquivo.
+
+Para apontar para outra API localmente, crie um arquivo `.env.local` com, por exemplo:
+
+```
+VITE_API_URL=https://SUA-API.up.railway.app
+```
 
 ## Docker
 
 O `Dockerfile` usa duas etapas: o Node gera o build e o **Nginx** serve os arquivos estáticos. O `nginx.conf` redireciona todas as rotas para o `index.html`, para que as rotas do React Router (como `/detalhe/1`) funcionem ao recarregar a página.
+
+## Deploy no Railway
+
+A aplicação está publicada no [Railway](https://railway.com):
+
+| Serviço | URL pública |
+|---|---|
+| Frontend | https://SEU-FRONT.up.railway.app |
+| API | https://SUA-API.up.railway.app |
+
+O frontend é um serviço do Railway criado a partir deste repositório. O Railway usa o `Dockerfile` (build com Node e Nginx servindo os arquivos). No serviço, configure as variáveis:
+
+| Variável | Valor |
+|---|---|
+| `VITE_API_URL` | a URL da API no Railway (sem `/` no final) |
+| `PORT` | `80` (porta do Nginx) |
+
+O passo a passo completo, incluindo o serviço da API, está no README da [API](https://github.com/emerson42/cadastro-clientes-api#deploy-no-railway).
 
 ## Testes
 
@@ -142,7 +166,7 @@ Conforme permitido no enunciado, este projeto usou o assistente de IA **Claude (
 
 - Revisão do código do frontend, com sugestões de organização e boas práticas.
 - Diagnóstico de problemas de integração com a API (CORS, endereço e porta da API).
-- Criação do `Dockerfile`, do `nginx.conf` e do `.dockerignore`.
+- Criação do `Dockerfile`, do `nginx.conf` e do `.dockerignore`, e ajuste do `api.ts` para ler o endereço da API da variável `VITE_API_URL` (preparação para o deploy no Railway).
 - Criação do mockup das telas (`docs/mockup.png`).
 - Elaboração desta documentação.
 
