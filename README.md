@@ -1,75 +1,153 @@
-# React + TypeScript + Vite
+# Cadastro de Clientes — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web em **React** para cadastrar, listar, consultar, alterar e excluir clientes, com login e rotas protegidas. Ela consome a API em Spring Boot: [cadastro-clientes-api](https://github.com/emerson42/cadastro-clientes-api).
 
-Currently, two official plugins are available:
+## Visão geral
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O objetivo do projeto é construir uma aplicação full stack em que este frontend React se comunica com uma API Spring Boot por chamadas REST. O usuário faz login, recebe um token JWT e, com ele, gerencia o cadastro de clientes.
 
-## React Compiler
+O frontend começou consumindo uma API fake (json-server, pasta `mock/`) e depois foi integrado à API própria em Spring Boot.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias
 
-## Expanding the ESLint configuration
+- React 19 + TypeScript
+- Vite
+- React Router
+- TanStack Query (React Query)
+- Axios (com interceptors para o token JWT)
+- React Hook Form + Yup (validação de formulários)
+- AG Grid (listagem com paginação, ordenação e filtros)
+- React Toastify (notificações)
+- Docker + Nginx
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Mockup
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+O mockup abaixo orientou o desenvolvimento das telas:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+![Mockup das telas](docs/mockup.png)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Funcionalidades
 
-```
+- **Login** com usuário e senha. O token JWT fica salvo no navegador e é enviado em todas as chamadas à API.
+- **Rotas protegidas:** sem login, o usuário é redirecionado para `/login`.
+- **Logout seguro:** o botão **Sair** apaga o token do navegador e volta para o login. Se o token expirar ou for inválido (resposta 401), isso acontece automaticamente.
+- **Listagem** de clientes em grid, com paginação, ordenação, filtros e total de clientes.
+- **Cadastro** e **alteração** de clientes, com validação dos campos.
+- **Detalhes** do cliente, com opção de editar ou excluir (com confirmação).
+- **Tratamento de erros:** mensagens de sucesso e de erro em toasts, e aviso de "Cliente não encontrado".
+- **Tema claro e escuro.**
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Telas
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Rota | Tela |
+|---|---|
+| `/login` | Login |
+| `/` | Listagem de clientes |
+| `/cadastro` | Cadastro de cliente |
+| `/detalhe/:id` | Detalhes do cliente |
+| `/altera/:id` | Alteração do cliente |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Estrutura do projeto
 
 ```
+src
+├── components   # BotaoTema e RotaPrivada
+├── contexts     # Contextos de tema e de autenticação (login/logout)
+├── pages        # home, login, cadastro, detalhe, altera
+├── templates    # Container (layout com cabeçalho e rodapé)
+└── util         # api.ts (Axios + token + tratamento do 401) e toast.ts
+docs
+└── mockup.png   # Mockup das telas
+```
+
+## Como executar localmente
+
+### Com Docker (frontend + API juntos)
+
+Clone os dois repositórios **lado a lado** na mesma pasta e suba pelo `docker-compose.yml` que fica no projeto da API:
+
+```bash
+git clone https://github.com/emerson42/cadastro-clientes-api.git
+git clone https://github.com/emerson42/cadastro-clientes.git
+cd cadastro-clientes-api
+docker compose up --build
+```
+
+Acesse http://localhost:5173.
+
+### Sem Docker
+
+Pré-requisitos: Node.js 22 e a API rodando em http://localhost:8080 (veja o README da API).
+
+```bash
+npm install
+npm run dev
+```
+
+Acesse http://localhost:5173.
+
+## Acesso
+
+| Usuário | Senha |
+|---|---|
+| `user` | `user123` |
+
+## Scripts
+
+| Comando | Função |
+|---|---|
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Checa os tipos (TypeScript) e gera o build de produção na pasta `dist` |
+| `npm run preview` | Serve o build localmente |
+| `npm run lint` | Executa o ESLint |
+| `npm run api` | Sobe a API fake (json-server) usada no início do projeto |
+
+## Configuração
+
+O endereço da API fica em `src/util/api.ts`, na constante `API_URL` (padrão `http://localhost:8080`). Todas as chamadas passam pela instância do Axios desse arquivo.
+
+## Docker
+
+O `Dockerfile` usa duas etapas: o Node gera o build e o **Nginx** serve os arquivos estáticos. O `nginx.conf` redireciona todas as rotas para o `index.html`, para que as rotas do React Router (como `/detalhe/1`) funcionem ao recarregar a página.
+
+## Testes
+
+- **Checagem estática:** `npm run build` (TypeScript sem erros) e `npm run lint` (ESLint sem avisos).
+- **Testes manuais pela interface**, com a API rodando:
+
+| Cenário | Resultado esperado |
+|---|---|
+| Acessar `/` sem login | Redireciona para `/login` |
+| Login com senha errada | Mensagem de erro |
+| Login com `user`/`user123` | Abre a listagem |
+| Cadastrar cliente com campos inválidos | Mensagens de validação em cada campo |
+| Cadastrar cliente válido | Toast de sucesso e cliente na listagem |
+| Abrir detalhes, editar e salvar | Dados alterados no detalhe e na listagem |
+| Excluir cliente (confirmando) | Toast de sucesso e cliente some da listagem |
+| Acessar `/detalhe/999` | "Cliente não encontrado" |
+| Clicar em **Sair** | Volta para o login, e as rotas ficam bloqueadas |
+
+- **Testes automatizados da API:** os 12 testes de integração do backend cobrem login, proteção das rotas, CRUD e validações (veja o README da API).
+
+## Principais desafios
+
+- **Trocar a API fake pela API real.** No json-server o `id` era texto e a porta era 3000. Na API Spring Boot o `id` é numérico e a porta é 8080. Centralizar o endereço em `api.ts` simplificou a troca.
+- **Erros de CORS.** As requisições do navegador para outra porta exigem que a API libere a origem do frontend, inclusive no *preflight* (OPTIONS) do PUT e do DELETE.
+- **Enviar o token em todas as chamadas.** Resolvido com um interceptor do Axios, que também trata o 401 fazendo logout automático.
+- **Rotas do React Router no Nginx.** Sem o `try_files` no `nginx.conf`, recarregar uma página como `/detalhe/1` dava 404 no container.
+
+## Uso de Inteligência Artificial
+
+Conforme permitido no enunciado, este projeto usou o assistente de IA **Claude (Anthropic)** como apoio nas seguintes atividades:
+
+- Revisão do código do frontend, com sugestões de organização e boas práticas.
+- Diagnóstico de problemas de integração com a API (CORS, endereço e porta da API).
+- Criação do `Dockerfile`, do `nginx.conf` e do `.dockerignore`.
+- Criação do mockup das telas (`docs/mockup.png`).
+- Elaboração desta documentação.
+
+Todo o conteúdo gerado com apoio da IA foi revisado e testado pelo aluno.
+
+## Autor
+
+Emerson Nascimento Silva

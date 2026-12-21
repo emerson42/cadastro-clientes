@@ -1,0 +1,25 @@
+/* Caixa do login centralizada na página */
+.login-caixa {
+    max-width: 360px;
+    margin: 40px auto;
+    padding: 24px 32px 32px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background-color: var(--cor-destaque);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.login-caixa h1 {
+    margin-top: 0;
+    text-align: center;
+}
+
+.login-caixa .form-cadastro {
+    max-width: none;
+}
+
+.login-caixa .botao-salvar {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+}

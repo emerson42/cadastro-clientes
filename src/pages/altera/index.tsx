@@ -1,5 +1,5 @@
 import Container from "../../templates/container"
-import axios from "axios"
+import api from "../../util/api"
 import { useForm } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
@@ -20,7 +20,7 @@ const queryClient = useQueryClient()
 const query = useQuery({
     queryKey: ['cliente', id],
     queryFn: async () => {
-        const resposta = await axios.get<ClienteResponse>(`http://localhost:3000/clientes/${id}`)
+        const resposta = await api.get<ClienteResponse>(`/clientes/${id}`)
         return resposta.data
     },
     enabled: !!id,
@@ -41,7 +41,7 @@ const { register, handleSubmit, formState: { errors } } = useForm<ClienteForm>({
 
 const mutation = useMutation({
     mutationFn: async (cliente: ClienteForm) => {
-        const resposta = await axios.put<ClienteResponse>(`http://localhost:3000/clientes/${id}`, cliente)
+        const resposta = await api.put<ClienteResponse>(`/clientes/${id}`, cliente)
         return resposta.data
     },
     onSuccess: () => {

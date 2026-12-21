@@ -1,5 +1,5 @@
 import Container from "../../templates/container"
-import axios from "axios"
+import api from "../../util/api"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
 import { Link, useNavigate, useParams } from "react-router-dom"
 import type ClienteResponse from "../home/types"
@@ -17,7 +17,7 @@ const query = useQuery({
 })
 
 async function getCliente() {
-    const resposta = await axios.get<ClienteResponse>(`http://localhost:3000/clientes/${id}`)
+    const resposta = await api.get<ClienteResponse>(`/clientes/${id}`)
     return resposta.data
 }
 
@@ -28,7 +28,7 @@ const queryClient = useQueryClient()
 
 const mutation = useMutation({
     mutationFn: async () => {
-        await axios.delete(`http://localhost:3000/clientes/${id}`)
+        await api.delete(`/clientes/${id}`)
     },
     onSuccess: () => {
         toastSucess("Cliente excluído com sucesso!")

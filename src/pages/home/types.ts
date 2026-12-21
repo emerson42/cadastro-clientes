@@ -1,5 +1,5 @@
 export default interface ClienteResponse {
-    "id": string, 
+    "id": number, 
     "nome": string,
     "endereco" : string,
     "bairro" :string,

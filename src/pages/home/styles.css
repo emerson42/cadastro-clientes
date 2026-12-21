@@ -1,35 +1,10 @@
 .grid-clientes {
-    overflow-x: auto;
     margin: 16px 0;
 }
 
-.grid-clientes table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.grid-clientes th,
-.grid-clientes td {
-    border: 1px solid var(--cor-borda);
-    padding: 8px 12px;
-    text-align: left;
-}
-
-.grid-clientes th {
-    background-color: var(--cor-destaque);
-    text-transform: capitalize;
-}
-
-.grid-clientes tbody tr:nth-child(even) {
-    background-color: var(--cor-linha-alternada);
-}
-
-.grid-clientes tbody tr {
+/* Linhas do AG Grid levam ao detalhe do cliente */
+.grid-clientes .linha-clicavel {
     cursor: pointer;
-}
-
-.grid-clientes tbody tr:hover {
-    background-color: var(--cor-hover);
 }
 
 /* Título à esquerda e link "Novo Cliente" à direita */

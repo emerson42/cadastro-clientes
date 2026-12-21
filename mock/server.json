@@ -63,6 +63,14 @@
       "bairro": "Jardim Camburi",
       "cidade": "Vitória",
       "telefone": "(27) 99932-4567"
+    },
+    {
+      "nome": "Emerson Nascimento",
+      "endereco": "Av Expedito Garcia, 165",
+      "bairro": "campo grande",
+      "cidade": "Cariacica",
+      "telefone": "(27) 99999-1515",
+      "id": "NLB-hSQ9hMM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

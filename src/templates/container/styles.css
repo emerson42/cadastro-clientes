@@ -108,3 +108,18 @@ body {
 .container .botao-voltar:hover {
     background-color: #455a64;
 }
+
+/* Botão de sair no header, no mesmo estilo do botão de tema */
+.botao-sair {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-sair:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
